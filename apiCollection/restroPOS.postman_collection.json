@@ -1,0 +1,534 @@
+{
+  "info": {
+    "_postman_id": "82b188ac-bf58-4867-9c41-8103258c504f",
+    "name": "restroPOS",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "25353886"
+  },
+  "item": [
+    {
+      "name": "Register",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "name",
+              "value": "Utkarsh",
+              "type": "text"
+            },
+            {
+              "key": "password",
+              "value": "admin123",
+              "type": "text"
+            },
+            {
+              "key": "phone",
+              "value": "8757201215",
+              "type": "text"
+            },
+            {
+              "key": "email",
+              "value": "utkarsh.gupta@homebazaar.com",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{posHost.local}}/auth/register",
+          "host": [
+            "{{posHost.local}}"
+          ],
+          "path": [
+            "auth",
+            "register"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Add restaurant",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJVc2VySWQiOiJmZDE4NWI4Ni1mODhiLTExZjEtYWJkMS02MjlhODIxZDAyYmQiLCJleHAiOjE3OTc0MjU3ODgsImlhdCI6MTc5NzQyMjE4OH0.jROStSUIsL9uD7dTzPkjnJ7PS2XF98RJVnBsKfVASsY",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "name",
+              "value": "Sigma restro 1",
+              "type": "text"
+            },
+            {
+              "key": "city",
+              "value": "Signa pur",
+              "type": "text"
+            },
+            {
+              "key": "street_address_1",
+              "value": "Sigma pur near city hotel",
+              "type": "text"
+            },
+            {
+              "key": "street_address_2",
+              "value": "",
+              "type": "text",
+              "disabled": true
+            },
+            {
+              "key": "landmark",
+              "value": "City hotel",
+              "type": "text"
+            },
+            {
+              "key": "province",
+              "value": "Maharashtra",
+              "type": "text"
+            },
+            {
+              "key": "zip_code",
+              "value": "829100",
+              "type": "text"
+            },
+            {
+              "key": "country_code",
+              "value": "IN",
+              "type": "text"
+            },
+            {
+              "key": "phone_country_code",
+              "value": "91",
+              "type": "text"
+            },
+            {
+              "key": "phone",
+              "value": "8757201215",
+              "type": "text"
+            },
+            {
+              "key": "sales_tax_percentage",
+              "value": "7.0",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{posHost.local}}/restro/add",
+          "host": [
+            "{{posHost.local}}"
+          ],
+          "path": [
+            "restro",
+            "add"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "list restaurants",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "",
+            "value": ""
+          }
+        ],
+        "url": {
+          "raw": "{{posHost.local}}/restro/list",
+          "host": [
+            "{{posHost.local}}"
+          ],
+          "path": [
+            "restro",
+            "list"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Login",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const res = pm.response.json();",
+              "const token = res && res.data && res.data.token;",
+              "",
+              "if (token) {",
+              "    // Store token as a collection variable",
+              "    pm.collectionVariables.set(\"token\", token);",
+              "    console.log(\"Token updated in collection variable\");",
+              "} else {",
+              "    console.warn(\"Login response did not contain a token\");",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "password",
+              "value": "admin123",
+              "type": "text"
+            },
+            {
+              "key": "email",
+              "value": "utkarsh.gupta@homebazaar.com",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{posHost.local}}/auth/login",
+          "host": [
+            "{{posHost.local}}"
+          ],
+          "path": [
+            "auth",
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Add dish",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer YOUR_JWT"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "restaurant_id",
+              "value": "2cad137b-a764-4922-a5c2-3b248a2dabef",
+              "type": "text"
+            },
+            {
+              "key": "category_id",
+              "value": "CATEGORY_UUID",
+              "type": "text",
+              "disabled": true
+            },
+            {
+              "key": "name",
+              "value": "Paneer Tikka",
+              "type": "text"
+            },
+            {
+              "key": "description",
+              "value": "Grilled cottage cheese",
+              "type": "text"
+            },
+            {
+              "key": "price",
+              "value": "249.00",
+              "type": "text"
+            },
+            {
+              "key": "dish_image",
+              "type": "file",
+              "src": []
+            },
+            {
+              "key": "dietary_tags",
+              "value": "Veg,Spicy",
+              "type": "text"
+            },
+            {
+              "key": "is_available",
+              "value": "true",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{posHost.local}}/restro/dish/add",
+          "host": [
+            "{{posHost.local}}"
+          ],
+          "path": [
+            "restro",
+            "dish",
+            "add"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update dish",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer YOUR_JWT"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "id",
+              "value": "DISH_UUID",
+              "type": "text"
+            },
+            {
+              "key": "restaurant_id",
+              "value": "2cad137b-a764-4922-a5c2-3b248a2dabef",
+              "type": "text"
+            },
+            {
+              "key": "category_id",
+              "value": "CATEGORY_UUID",
+              "type": "text",
+              "disabled": true
+            },
+            {
+              "key": "name",
+              "value": "Paneer Tikka",
+              "type": "text"
+            },
+            {
+              "key": "description",
+              "value": "Grilled cottage cheese",
+              "type": "text"
+            },
+            {
+              "key": "price",
+              "value": "249.00",
+              "type": "text"
+            },
+            {
+              "key": "dietary_tags",
+              "value": "Veg,Spicy",
+              "type": "text"
+            },
+            {
+              "key": "is_available",
+              "value": "true",
+              "type": "text"
+            },
+            {
+              "key": "dish_image",
+              "type": "file",
+              "src": [],
+              "disabled": true
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{posHost.local}}/restro/dish/update",
+          "host": [
+            "{{posHost.local}}"
+          ],
+          "path": [
+            "restro",
+            "dish",
+            "update"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "List dish",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer YOUR_JWT"
+          }
+        ],
+        "url": {
+          "raw": "{{posHost.local}}/restro/dishes?restaurant_id=2cad137b-a764-4922-a5c2-3b248a2dabef&category_id=CATEGORY_UUID",
+          "host": [
+            "{{posHost.local}}"
+          ],
+          "path": [
+            "restro",
+            "dishes"
+          ],
+          "query": [
+            {
+              "key": "restaurant_id",
+              "value": "2cad137b-a764-4922-a5c2-3b248a2dabef"
+            },
+            {
+              "key": "category_id",
+              "value": "CATEGORY_UUID"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Add category",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer YOUR_JWT"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "restaurant_id",
+              "value": "2cad137b-a764-4922-a5c2-3b248a2dabef",
+              "type": "text"
+            },
+            {
+              "key": "name",
+              "value": "Starters",
+              "type": "text"
+            },
+            {
+              "key": "sort_order",
+              "value": "1",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{posHost.local}}/restro/category/add",
+          "host": [
+            "{{posHost.local}}"
+          ],
+          "path": [
+            "restro",
+            "category",
+            "add"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "List categories",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer YOUR_JWT"
+          }
+        ],
+        "url": {
+          "raw": "{{posHost.local}}/restro/categories?restaurant_id=2cad137b-a764-4922-a5c2-3b248a2dabef",
+          "host": [
+            "{{posHost.local}}"
+          ],
+          "path": [
+            "restro",
+            "categories"
+          ],
+          "query": [
+            {
+              "key": "restaurant_id",
+              "value": "2cad137b-a764-4922-a5c2-3b248a2dabef"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Add table",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer YOUR_JWT"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "restaurant_id",
+              "value": "2cad137b-a764-4922-a5c2-3b248a2dabef",
+              "type": "text"
+            },
+            {
+              "key": "table_number",
+              "value": "T1",
+              "type": "text"
+            },
+            {
+              "key": "is_active",
+              "value": "true",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{posHost.local}}/restro/table/add",
+          "host": [
+            "{{posHost.local}}"
+          ],
+          "path": [
+            "restro",
+            "table",
+            "add"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "posHost.local",
+      "value": ""
+    },
+    {
+      "key": "token",
+      "value": ""
+    }
+  ]
+}
