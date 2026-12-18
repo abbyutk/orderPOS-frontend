@@ -1,8 +1,9 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/router";
 import { MobileShell } from "@/components/MobileShell";
 import { ApiError } from "@/lib/api/client";
 import { getSession } from "@/lib/api/customer";
+import { webEvent } from "@/lib/api/web-event";
 import { cacheSession, getLocalSession } from "@/lib/session/store";
 
 export default function OrderedPage() {
@@ -13,6 +14,19 @@ export default function OrderedPage() {
       ? S
       : never
     : never>();
+  const [sessionId, setSessionId] = useState("");
+
+  const refreshSession = useCallback(async (id: string) => {
+    if (!id) return;
+    try {
+      const data = await getSession(id);
+      cacheSession(data);
+      setSession(data);
+      setError(null);
+    } catch (err) {
+      setError((err as ApiError).message);
+    }
+  }, []);
 
   useEffect(() => {
     const local = getLocalSession();
@@ -20,6 +34,7 @@ export default function OrderedPage() {
       router.replace("/");
       return;
     }
+    setSessionId(local.sessionId);
     (async () => {
       try {
         const data = await getSession(local.sessionId);
@@ -31,6 +46,18 @@ export default function OrderedPage() {
       }
     })();
   }, [router]);
+
+  useEffect(() => {
+    if (!sessionId) return;
+    webEvent.connect({ sessionId });
+    const offUpdated = webEvent.on("order.updated", () => {
+      refreshSession(sessionId);
+    });
+    return () => {
+      offUpdated();
+      webEvent.disconnect();
+    };
+  }, [sessionId, refreshSession]);
 
   if (!session && !error) {
     return (

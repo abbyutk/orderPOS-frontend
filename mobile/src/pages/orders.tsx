@@ -1,7 +1,10 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { MobileShell } from "@/components/MobileShell";
+import { getSession } from "@/lib/api/customer";
+import { webEvent } from "@/lib/api/web-event";
 import {
+  cacheSession,
   getLocalSession,
   getPastSessions,
 } from "@/lib/session/store";
@@ -10,10 +13,38 @@ export default function PastOrdersPage() {
   const [past, setPast] = useState<ReturnType<typeof getPastSessions>>([]);
   const [current, setCurrent] = useState<ReturnType<typeof getLocalSession>>(null);
 
+  const refreshOpenSession = useCallback(async () => {
+    const local = getLocalSession();
+    if (!local?.sessionId || local.session?.status === "paid") {
+      setCurrent(local);
+      return;
+    }
+    try {
+      const data = await getSession(local.sessionId);
+      setCurrent(cacheSession(data));
+    } catch {
+      setCurrent(local);
+    }
+  }, []);
+
   useEffect(() => {
     setPast(getPastSessions());
     setCurrent(getLocalSession());
   }, []);
+
+  useEffect(() => {
+    const sessionId = current?.sessionId;
+    if (!sessionId || current?.session?.status === "paid") return;
+
+    webEvent.connect({ sessionId });
+    const offUpdated = webEvent.on("order.updated", () => {
+      refreshOpenSession();
+    });
+    return () => {
+      offUpdated();
+      webEvent.disconnect();
+    };
+  }, [current?.sessionId, current?.session?.status, refreshOpenSession]);
 
   return (
     <MobileShell>

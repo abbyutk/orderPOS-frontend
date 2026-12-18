@@ -96,3 +96,47 @@ export type AdminSession = {
   orders?: AdminOrder[];
   total?: number;
 };
+
+export type EventType =
+  | "session.started"
+  | "order.received"
+  | "order.updated"
+  | "subscribe"
+  | "ping"
+  | "pong";
+
+export type EventModel<T = unknown> = {
+  type: EventType;
+  message: string;
+  payload: T;
+  timeStamp: string;
+};
+
+export type SessionStartedPayload = {
+  session_id: string;
+  restaurant_id: string;
+  table_id?: string;
+  table_number?: string;
+  status?: string;
+};
+
+export type OrderReceivedPayload = {
+  order_id: string;
+  session_id: string;
+  restaurant_id: string;
+  table_number?: string;
+  status?: string;
+  items?: AdminOrderItem[];
+};
+
+export type OrderUpdatedPayload = {
+  order_id: string;
+  session_id: string;
+  status: string;
+};
+
+export type SubscribePayload = {
+  role: "admin" | "guest";
+  restaurant_id?: string;
+  session_id?: string;
+};
