@@ -110,7 +110,10 @@ export type OrderUpdatedPayload = {
   status: string;
 };
 
+export type SocketType = "restaurant" | "session";
+
 export type SubscribePayload = {
+  type: SocketType;
   role: "admin" | "guest";
   restaurant_id?: string;
   session_id?: string;

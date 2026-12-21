@@ -24,6 +24,7 @@ function buildUrl(opts: AdminWebEventConnectOpts): string | null {
   const base = wsBaseUrl();
   if (!base) return null;
   const url = new URL(`${base}${EVENT_PATH}`);
+  url.searchParams.set("type", "restaurant");
   url.searchParams.set("token", opts.token);
   url.searchParams.set("restaurant_id", opts.restaurantId);
   return url.toString();
@@ -136,11 +137,22 @@ class WebEventService {
       if (generation !== this.connectGeneration) return;
       this.backoffMs = 1000;
       const restaurantId = this.opts?.restaurantId;
+      console.log("IMAGINE_DEBUG :: Opening connection :: ", {
+        type: "subscribe",
+        message: "admin",
+        payload: {
+          type: "restaurant",
+          role: "admin",
+          restaurant_id: restaurantId,
+        } satisfies SubscribePayload,
+        timeStamp: nowIso(),
+      });
       if (restaurantId) {
         this.send({
           type: "subscribe",
           message: "admin",
           payload: {
+            type: "restaurant",
             role: "admin",
             restaurant_id: restaurantId,
           } satisfies SubscribePayload,
@@ -164,6 +176,7 @@ class WebEventService {
         !("type" in parsed) ||
         typeof (parsed as EventModel).type !== "string"
       ) {
+        console.log("IMAGINE_DEBUG :: Error parsing response :: ", String(msg.data));
         return;
       }
       const event = parsed as EventModel;

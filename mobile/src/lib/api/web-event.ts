@@ -23,6 +23,7 @@ function buildUrl(opts: GuestWebEventConnectOpts): string | null {
   const base = wsBaseUrl();
   if (!base) return null;
   const url = new URL(`${base}${EVENT_PATH}`);
+  url.searchParams.set("type", "session");
   url.searchParams.set("session_id", opts.sessionId);
   return url.toString();
 }
@@ -139,6 +140,7 @@ class WebEventService {
           type: "subscribe",
           message: "guest",
           payload: {
+            type: "session",
             role: "guest",
             session_id: sessionId,
           } satisfies SubscribePayload,
