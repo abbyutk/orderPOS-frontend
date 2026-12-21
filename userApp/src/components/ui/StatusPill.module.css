@@ -1,0 +1,38 @@
+.pill {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 6px;
+  border-radius: var(--radius-pill);
+  font-weight: var(--weight-semibold);
+  white-space: nowrap;
+}
+
+.badge {
+  padding: 6px 10px;
+  font-size: 10px;
+  line-height: 14px;
+  letter-spacing: 0.35px;
+  text-transform: uppercase;
+}
+
+.status {
+  padding: 3px 8px;
+  font-size: 11px;
+  line-height: 15px;
+}
+
+.primary {
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+.success {
+  background: var(--color-success-soft);
+  color: var(--color-success);
+}
+
+.muted {
+  background: var(--color-border);
+  color: var(--color-text-muted);
+}

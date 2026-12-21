@@ -1,0 +1,21 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="350" height="170" viewBox="0 0 350 170" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Decorative table rings" clip-path="url(#clip0_0_13)">
+<g id="Group">
+<path id="Vector" d="M100 57C100 95.6599 68.6599 127 30 127C-8.65993 127 -40 95.6599 -40 57C-40 18.3401 -8.65993 -13 30 -13C68.6599 -13 100 18.3401 100 57Z" stroke="#C45C73"/>
+<path id="Vector_2" d="M122 57C122 107.81 80.8102 149 30 149C-20.8102 149 -62 107.81 -62 57C-62 6.1898 -20.8102 -35 30 -35C80.8102 -35 122 6.1898 122 57Z" stroke="#C45C73"/>
+<path id="Vector_3" d="M145 57C145 120.513 93.5127 172 30 172C-33.5127 172 -85 120.513 -85 57C-85 -6.51274 -33.5127 -58 30 -58C93.5127 -58 145 -6.51274 145 57Z" stroke="#C45C73"/>
+<path id="Vector_4" d="M401 100C401 137.003 371.003 167 334 167C296.997 167 267 137.003 267 100C267 62.9969 296.997 33 334 33C371.003 33 401 62.9969 401 100Z" stroke="#C45C73"/>
+<path id="Vector_5" d="M420 100C420 147.496 381.496 186 334 186C286.504 186 248 147.496 248 100C248 52.5035 286.504 14 334 14C381.496 14 420 52.5035 420 100Z" stroke="#C45C73"/>
+<path id="Vector_6" d="M442 100C442 159.647 393.647 208 334 208C274.353 208 226 159.647 226 100C226 40.3532 274.353 -8 334 -8C393.647 -8 442 40.3532 442 100Z" stroke="#C45C73"/>
+</g>
+<g id="Vector_7">
+<path d="M79 41H93ZM86 34V48ZM261 100H275ZM268 93V107Z" fill="black"/>
+<path d="M79 41H93M86 34V48M261 100H275M268 93V107" stroke-width="1.5" stroke="#FFCAD5"/>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_0_13">
+<rect width="350" height="170" fill="white"/>
+</clipPath>
+</defs>
+</svg>

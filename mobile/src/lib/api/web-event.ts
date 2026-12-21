@@ -137,7 +137,7 @@ class WebEventService {
       const sessionId = this.opts?.sessionId;
       if (sessionId) {
         this.send({
-          type: "subscribe",
+          event_type: "subscribe",
           message: "guest",
           payload: {
             type: "session",
@@ -161,13 +161,13 @@ class WebEventService {
       if (
         !parsed ||
         typeof parsed !== "object" ||
-        !("type" in parsed) ||
-        typeof (parsed as EventModel).type !== "string"
+        !("event_type" in parsed) ||
+        typeof (parsed as EventModel).event_type !== "string"
       ) {
         return;
       }
       const event = parsed as EventModel;
-      this.emit(event.type, event);
+      this.emit(event.event_type, event);
       this.emit("*", event);
     };
 
@@ -214,7 +214,7 @@ class WebEventService {
     this.clearPing();
     this.pingTimer = setInterval(() => {
       this.send({
-        type: "ping",
+        event_type: "ping",
         message: "ping",
         payload: {},
         timeStamp: nowIso(),

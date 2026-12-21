@@ -1,0 +1,68 @@
+/*
+ * Design tokens from the Restaurant POS Figma file (customer screens 01-12).
+ * Components must only reference these variables so a festival theme can
+ * restyle the whole app by overriding them under [data-theme="<name>"].
+ */
+:root {
+  /* Brand */
+  --color-primary: #890324;
+  --color-primary-contrast: #ffffff;
+  --color-primary-soft: #f8e5e8;
+  --color-primary-tint: #ffdce5;
+
+  /* Surfaces */
+  --color-bg: #fcf6f5;
+  --color-surface: #ffffff;
+  --color-border: #ecd6d5;
+  --color-scanner: #321719;
+
+  /* Text */
+  --color-text: #251818;
+  --color-text-muted: #594141;
+  --color-text-subtle: #745c5c;
+  --color-text-inverse: #ffffff;
+
+  /* Status */
+  --color-success: #00534a;
+  --color-success-soft: #e1f1eb;
+  --color-success-muted: #89bba8;
+  --color-live: #8ce4b6;
+  --color-danger: #8a1c1c;
+  --color-danger-soft: #fbe3e1;
+
+  /* Typography */
+  --font-sans: var(--font-epilogue), 'Epilogue', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: var(--font-spline-mono), 'Spline Sans Mono', ui-monospace, 'SFMono-Regular', monospace;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* Radius */
+  --radius-sm: 12px;
+  --radius-notice: 13px;
+  --radius-offer: 14px;
+  --radius-list: 16px;
+  --radius-card: 17px;
+  --radius-scanner: 18px;
+  --radius-hero: 19px;
+  --radius-success: 20px;
+  --radius-button: 40px;
+  --radius-pill: 50px;
+
+  /* Layout */
+  --layout-max-width: 390px;
+  --layout-gutter: 20px;
+  --appbar-height: 52px;
+
+  /* Elevation */
+  --shadow-toast: 0 8px 24px rgba(37, 24, 24, 0.18);
+
+  /* Artwork (themes may swap these) */
+  --art-table-rings: url('/art/table-rings.svg');
+  --art-scanner-view: url('/art/scanner-view.svg');
+
+  /* Motion */
+  --motion-fast: 120ms;
+  --motion-base: 200ms;
+}

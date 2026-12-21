@@ -1,0 +1,41 @@
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.avatar {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-sm);
+  background: var(--color-primary);
+  color: var(--color-primary-contrast);
+}
+
+.details {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.name {
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: var(--weight-bold);
+  color: var(--color-text);
+}
+
+.email {
+  overflow: hidden;
+  font-size: 11px;
+  line-height: 15px;
+  color: var(--color-text-muted);
+  text-overflow: ellipsis;
+}

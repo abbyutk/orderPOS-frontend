@@ -1,0 +1,42 @@
+.eyebrow {
+  font-size: 10px;
+  line-height: 14px;
+  font-weight: var(--weight-bold);
+  letter-spacing: 1.45px;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+.display {
+  font-size: 31px;
+  line-height: 36px;
+  font-weight: var(--weight-bold);
+  letter-spacing: -1.1px;
+  color: var(--color-text);
+}
+
+.lead {
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: var(--weight-regular);
+  color: var(--color-text-muted);
+}
+
+.sectionTitle {
+  font-size: 17px;
+  line-height: 23px;
+  font-weight: var(--weight-bold);
+  color: var(--color-text);
+}
+
+.body {
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: var(--weight-regular);
+  color: var(--color-text-muted);
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-weight: var(--weight-medium);
+}

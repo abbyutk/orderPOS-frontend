@@ -1,0 +1,45 @@
+.notice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 13px;
+  border-radius: var(--radius-notice);
+}
+
+.message {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  line-height: 16px;
+}
+
+.title {
+  font-size: 12px;
+  font-weight: var(--weight-bold);
+}
+
+.body {
+  font-size: 11px;
+  font-weight: var(--weight-regular);
+}
+
+.primary {
+  background: var(--color-primary-soft);
+}
+
+.primary .icon,
+.primary .title {
+  color: var(--color-primary);
+}
+
+.primary .body {
+  color: var(--color-text-muted);
+}
+
+.success {
+  background: var(--color-success-soft);
+  color: var(--color-success);
+}

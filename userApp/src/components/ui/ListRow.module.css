@@ -1,0 +1,93 @@
+.row {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.compact {
+  gap: 9px;
+  padding: 6px;
+}
+
+.regular {
+  gap: 10px;
+  padding: 10px;
+}
+
+.tile {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+}
+
+.compact .tile {
+  width: 32px;
+  height: 32px;
+}
+
+.regular .tile {
+  width: 36px;
+  height: 36px;
+}
+
+.primary {
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+.success {
+  background: var(--color-success-soft);
+  color: var(--color-success);
+}
+
+.text {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.compact .text {
+  gap: 1px;
+}
+
+.regular .text {
+  gap: 3px;
+}
+
+.title {
+  overflow: hidden;
+  font-weight: var(--weight-bold);
+  color: var(--color-text);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.compact .title {
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.regular .title {
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.subtitle {
+  font-size: 11px;
+  color: var(--color-text-muted);
+}
+
+.compact .subtitle {
+  line-height: 15px;
+}
+
+.regular .subtitle {
+  line-height: 16px;
+}
+
+.chevron {
+  color: var(--color-primary);
+}

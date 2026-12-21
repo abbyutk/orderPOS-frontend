@@ -1,0 +1,97 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.title {
+  font-size: 14px;
+  line-height: 19px;
+  font-weight: var(--weight-bold);
+  color: var(--color-text);
+}
+
+.total {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: var(--weight-medium);
+  color: var(--color-primary);
+  white-space: nowrap;
+}
+
+.items {
+  font-size: 12px;
+  line-height: 17px;
+  color: var(--color-text-muted);
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.placed {
+  font-size: 11px;
+  line-height: 15px;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.progress {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-top: 4px;
+}
+
+.step {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.bar {
+  width: 100%;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--color-border);
+}
+
+.stepLabel {
+  font-size: 11px;
+  line-height: 15px;
+  color: var(--color-text-subtle);
+  white-space: nowrap;
+}
+
+.current .bar {
+  background: var(--color-primary);
+}
+
+.current .stepLabel {
+  font-weight: var(--weight-semibold);
+  color: var(--color-primary);
+}
+
+.complete .bar {
+  background: var(--color-success-muted);
+}
+
+.final .bar {
+  background: var(--color-success);
+}
+
+.final .stepLabel {
+  font-weight: var(--weight-semibold);
+  color: var(--color-success);
+}
+
+.muted {
+  opacity: 0.6;
+}

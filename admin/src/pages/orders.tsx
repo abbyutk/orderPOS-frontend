@@ -12,7 +12,6 @@ import {
 import { webEvent } from "@/lib/api/web-event";
 import {
   getActiveRestaurantId,
-  getToken,
   setActiveRestaurantId,
 } from "@/lib/auth-storage";
 import type { AdminOrder, AdminSession, Restaurant } from "@/lib/types";
@@ -115,21 +114,16 @@ export default function OrdersPage() {
 
   useEffect(() => {
     if (!restaurantId) return;
-    const token = getToken();
-    if (!token) return;
-
-    webEvent.connect({ token, restaurantId });
-    const offStarted = webEvent.on("session.started", () => {
+    const refresh = (_event: unknown, eventRestaurantId: string) => {
+      if (eventRestaurantId !== restaurantId) return;
       load(restaurantId, tabRef.current);
-    });
-    const offReceived = webEvent.on("order.received", () => {
-      load(restaurantId, tabRef.current);
-    });
+    };
+    const offStarted = webEvent.on("session.started", refresh);
+    const offReceived = webEvent.on("order.received", refresh);
 
     return () => {
       offStarted();
       offReceived();
-      webEvent.disconnect();
     };
   }, [restaurantId, load]);
 

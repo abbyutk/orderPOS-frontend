@@ -1,0 +1,47 @@
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: var(--appbar-height);
+  padding: 8px var(--layout-gutter);
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.tile {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-primary);
+}
+
+.brand {
+  background: var(--color-primary);
+  color: var(--color-primary-contrast);
+}
+
+.text {
+  overflow: hidden;
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: var(--weight-bold);
+  color: var(--color-text);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.brandText {
+  font-size: 20px;
+  line-height: 27px;
+}

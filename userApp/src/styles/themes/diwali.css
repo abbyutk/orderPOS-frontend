@@ -1,0 +1,12 @@
+/* Diwali: warm marigold and deep maroon. Overrides only what changes. */
+[data-theme='diwali'] {
+  --color-primary: #9c2a00;
+  --color-primary-soft: #fde9d4;
+  --color-primary-tint: #ffd9a8;
+  --color-bg: #fff8ef;
+  --color-border: #f1d9bd;
+  --color-scanner: #3a1a08;
+  --color-text: #2b1608;
+  --color-text-muted: #5f3d22;
+  --color-text-subtle: #7d5a3c;
+}

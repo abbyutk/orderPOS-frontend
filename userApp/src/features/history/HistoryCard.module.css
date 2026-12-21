@@ -1,0 +1,64 @@
+.visit {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.tile {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-sm);
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+.text {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.name {
+  overflow: hidden;
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: var(--weight-bold);
+  color: var(--color-text);
+  text-overflow: ellipsis;
+}
+
+.details {
+  font-size: 11px;
+  line-height: 15px;
+  color: var(--color-text-muted);
+}
+
+.summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  white-space: nowrap;
+}
+
+.date {
+  font-size: 14px;
+  line-height: 19px;
+  font-weight: var(--weight-bold);
+  color: var(--color-text);
+}
+
+.total {
+  font-family: var(--font-mono);
+  font-size: 17px;
+  line-height: 23px;
+  font-weight: var(--weight-medium);
+  color: var(--color-primary);
+}

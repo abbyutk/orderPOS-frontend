@@ -4,12 +4,7 @@ import type {
   SubscribePayload,
 } from "@/lib/types";
 
-export type AdminWebEventConnectOpts = {
-  token: string;
-  restaurantId: string;
-};
-
-type EventHandler = (event: EventModel) => void;
+type EventHandler = (event: EventModel, restaurantId: string) => void;
 
 const EVENT_PATH = "/event";
 const MAX_BACKOFF_MS = 30000;
@@ -20,13 +15,13 @@ function wsBaseUrl(): string {
   return raw;
 }
 
-function buildUrl(opts: AdminWebEventConnectOpts): string | null {
+function buildUrl(token: string, restaurantId: string): string | null {
   const base = wsBaseUrl();
   if (!base) return null;
   const url = new URL(`${base}${EVENT_PATH}`);
   url.searchParams.set("type", "restaurant");
-  url.searchParams.set("token", opts.token);
-  url.searchParams.set("restaurant_id", opts.restaurantId);
+  url.searchParams.set("token", token);
+  url.searchParams.set("restaurant_id", restaurantId);
   return url.toString();
 }
 
@@ -34,42 +29,35 @@ function nowIso() {
   return new Date().toISOString();
 }
 
-class WebEventService {
+class RestaurantSocket {
   private socket: WebSocket | null = null;
-  private opts: AdminWebEventConnectOpts | null = null;
-  private listeners = new Map<EventType | "*", Set<EventHandler>>();
   private reconnectTimer: ReturnType<typeof setTimeout> | null = null;
   private pingTimer: ReturnType<typeof setInterval> | null = null;
   private backoffMs = 1000;
-  private intentionalClose = false;
-  private connectGeneration = 0;
+  private closed = false;
+  private generation = 0;
 
-  connect(opts: AdminWebEventConnectOpts) {
-    if (typeof window === "undefined") return;
-    this.opts = opts;
-    this.intentionalClose = false;
+  constructor(
+    readonly restaurantId: string,
+    private token: string,
+    private onEvent: (event: EventModel, restaurantId: string) => void
+  ) {}
+
+  get currentToken() {
+    return this.token;
+  }
+
+  open() {
+    this.closed = false;
     this.openSocket();
   }
 
-  disconnect() {
-    this.intentionalClose = true;
-    this.connectGeneration += 1;
+  close() {
+    this.closed = true;
+    this.generation += 1;
     this.clearReconnect();
     this.clearPing();
-    if (this.socket) {
-      this.socket.onopen = null;
-      this.socket.onmessage = null;
-      this.socket.onerror = null;
-      this.socket.onclose = null;
-      if (
-        this.socket.readyState === WebSocket.OPEN ||
-        this.socket.readyState === WebSocket.CONNECTING
-      ) {
-        this.socket.close();
-      }
-      this.socket = null;
-    }
-    this.opts = null;
+    this.detachSocket(true);
     this.backoffMs = 1000;
   }
 
@@ -79,27 +67,33 @@ class WebEventService {
     return true;
   }
 
-  on(type: EventType | "*", handler: EventHandler) {
-    let set = this.listeners.get(type);
-    if (!set) {
-      set = new Set();
-      this.listeners.set(type, set);
-    }
-    set.add(handler);
-    return () => this.off(type, handler);
-  }
-
-  off(type: EventType | "*", handler: EventHandler) {
-    this.listeners.get(type)?.delete(handler);
-  }
-
   get connected() {
     return this.socket?.readyState === WebSocket.OPEN;
   }
 
+  private detachSocket(closeIt: boolean) {
+    if (!this.socket) return;
+    this.socket.onopen = null;
+    this.socket.onmessage = null;
+    this.socket.onerror = null;
+    this.socket.onclose = null;
+    if (
+      closeIt &&
+      (this.socket.readyState === WebSocket.OPEN ||
+        this.socket.readyState === WebSocket.CONNECTING)
+    ) {
+      try {
+        this.socket.close();
+      } catch {
+        /* ignore */
+      }
+    }
+    this.socket = null;
+  }
+
   private openSocket() {
-    if (!this.opts || this.intentionalClose) return;
-    const url = buildUrl(this.opts);
+    if (this.closed) return;
+    const url = buildUrl(this.token, this.restaurantId);
     if (!url) {
       console.warn(
         "[web-event] NEXT_PUBLIC_POS_WS_URL is not set; skipping connect"
@@ -109,20 +103,9 @@ class WebEventService {
 
     this.clearReconnect();
     this.clearPing();
-    if (this.socket) {
-      this.socket.onopen = null;
-      this.socket.onmessage = null;
-      this.socket.onerror = null;
-      this.socket.onclose = null;
-      try {
-        this.socket.close();
-      } catch {
-        /* ignore */
-      }
-      this.socket = null;
-    }
+    this.detachSocket(true);
 
-    const generation = ++this.connectGeneration;
+    const generation = ++this.generation;
     let socket: WebSocket;
     try {
       socket = new WebSocket(url);
@@ -134,83 +117,59 @@ class WebEventService {
     this.socket = socket;
 
     socket.onopen = () => {
-      if (generation !== this.connectGeneration) return;
+      if (generation !== this.generation) return;
       this.backoffMs = 1000;
-      const restaurantId = this.opts?.restaurantId;
-      console.log("IMAGINE_DEBUG :: Opening connection :: ", {
-        type: "subscribe",
+      const subscribe: EventModel = {
+        event_type: "subscribe",
         message: "admin",
         payload: {
           type: "restaurant",
           role: "admin",
-          restaurant_id: restaurantId,
+          restaurant_id: this.restaurantId,
         } satisfies SubscribePayload,
         timeStamp: nowIso(),
-      });
-      if (restaurantId) {
-        this.send({
-          type: "subscribe",
-          message: "admin",
-          payload: {
-            type: "restaurant",
-            role: "admin",
-            restaurant_id: restaurantId,
-          } satisfies SubscribePayload,
-          timeStamp: nowIso(),
-        });
-      }
+      };
+      console.log("IMAGINE_DEBUG :: Opening connection :: ", subscribe);
+      this.send(subscribe);
       this.startPing();
     };
 
     socket.onmessage = (msg) => {
-      if (generation !== this.connectGeneration) return;
+      if (generation !== this.generation) return;
       let parsed: unknown;
       try {
         parsed = JSON.parse(String(msg.data));
-      } catch {
+      } catch (error) {
+        console.log("IMAGINE_DEBUG :: Error parsing response :: ", error);
         return;
       }
       if (
         !parsed ||
         typeof parsed !== "object" ||
-        !("type" in parsed) ||
-        typeof (parsed as EventModel).type !== "string"
+        !("event_type" in parsed) ||
+        typeof (parsed as EventModel).event_type !== "string"
       ) {
         console.log("IMAGINE_DEBUG :: Error parsing response :: ", String(msg.data));
         return;
       }
-      const event = parsed as EventModel;
-      this.emit(event.type, event);
-      this.emit("*", event);
+      this.onEvent(parsed as EventModel, this.restaurantId);
     };
 
-    socket.onerror = () => {
-      /* onclose handles reconnect */
+    socket.onerror = (error) => {
+      console.log("IMAGINE_DEBUG :: Socketn error :: ", error);
     };
 
     socket.onclose = () => {
-      if (generation !== this.connectGeneration) return;
+      if (generation !== this.generation) return;
       this.clearPing();
       this.socket = null;
-      if (!this.intentionalClose) this.scheduleReconnect();
+      if (!this.closed) this.scheduleReconnect();
     };
-  }
-
-  private emit(type: EventType | "*", event: EventModel) {
-    const set = this.listeners.get(type);
-    if (!set) return;
-    set.forEach((handler) => {
-      try {
-        handler(event);
-      } catch (err) {
-        console.warn("[web-event] listener error", err);
-      }
-    });
   }
 
   private scheduleReconnect() {
     this.clearReconnect();
-    if (this.intentionalClose || !this.opts) return;
+    if (this.closed) return;
     const delay = this.backoffMs;
     this.backoffMs = Math.min(this.backoffMs * 2, MAX_BACKOFF_MS);
     this.reconnectTimer = setTimeout(() => this.openSocket(), delay);
@@ -227,7 +186,7 @@ class WebEventService {
     this.clearPing();
     this.pingTimer = setInterval(() => {
       this.send({
-        type: "ping",
+        event_type: "ping",
         message: "ping",
         payload: {},
         timeStamp: nowIso(),
@@ -240,6 +199,72 @@ class WebEventService {
       clearInterval(this.pingTimer);
       this.pingTimer = null;
     }
+  }
+}
+
+class WebEventService {
+  private sockets = new Map<string, RestaurantSocket>();
+  private listeners = new Map<EventType | "*", Set<EventHandler>>();
+
+  sync(token: string, restaurantIds: string[]) {
+    if (typeof window === "undefined") return;
+    const wanted = new Set(restaurantIds);
+
+    this.sockets.forEach((socket, id) => {
+      if (!wanted.has(id) || socket.currentToken !== token) {
+        socket.close();
+        this.sockets.delete(id);
+      }
+    });
+
+    wanted.forEach((id) => {
+      if (this.sockets.has(id)) return;
+      const socket = new RestaurantSocket(id, token, (event, rid) =>
+        this.dispatch(event, rid)
+      );
+      this.sockets.set(id, socket);
+      socket.open();
+    });
+  }
+
+  disconnectAll() {
+    this.sockets.forEach((socket) => socket.close());
+    this.sockets.clear();
+  }
+
+  on(type: EventType | "*", handler: EventHandler) {
+    let set = this.listeners.get(type);
+    if (!set) {
+      set = new Set();
+      this.listeners.set(type, set);
+    }
+    set.add(handler);
+    return () => this.off(type, handler);
+  }
+
+  off(type: EventType | "*", handler: EventHandler) {
+    this.listeners.get(type)?.delete(handler);
+  }
+
+  isConnected(restaurantId: string) {
+    return this.sockets.get(restaurantId)?.connected ?? false;
+  }
+
+  private dispatch(event: EventModel, restaurantId: string) {
+    this.emit(event.event_type, event, restaurantId);
+    this.emit("*", event, restaurantId);
+  }
+
+  private emit(type: EventType | "*", event: EventModel, restaurantId: string) {
+    const set = this.listeners.get(type);
+    if (!set) return;
+    set.forEach((handler) => {
+      try {
+        handler(event, restaurantId);
+      } catch (err) {
+        console.warn("[web-event] listener error", err);
+      }
+    });
   }
 }
 

@@ -1,0 +1,37 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 14px 15px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+}
+
+.gap0 {
+  gap: 0;
+}
+
+.gap7 {
+  gap: 7px;
+}
+
+.gap8 {
+  gap: 8px;
+}
+
+.gap11 {
+  gap: 11px;
+}
+
+.gap12 {
+  gap: 12px;
+}
+
+.divider {
+  width: 100%;
+  height: 1px;
+  margin: 0;
+  border: none;
+  background: var(--color-border);
+}

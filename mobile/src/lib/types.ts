@@ -81,7 +81,7 @@ export type EventType =
   | "pong";
 
 export type EventModel<T = unknown> = {
-  type: EventType;
+  event_type: EventType;
   message: string;
   payload: T;
   timeStamp: string;

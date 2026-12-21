@@ -1,0 +1,46 @@
+.control {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 3px;
+  padding: 0 3px;
+  border-radius: var(--radius-pill);
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 33px;
+  height: 40px;
+}
+
+.step:disabled {
+  opacity: 0.4;
+}
+
+.count {
+  min-width: 8px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: var(--weight-medium);
+  text-align: center;
+}
+
+.add {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 52px;
+  height: 40px;
+}
+
+.addLabel {
+  font-size: 10px;
+  line-height: 14px;
+  font-weight: var(--weight-bold);
+}

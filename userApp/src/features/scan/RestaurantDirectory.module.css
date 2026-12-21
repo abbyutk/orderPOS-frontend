@@ -1,0 +1,25 @@
+.loading {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 6px;
+}
+
+.message {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--color-text-muted);
+}
+
+.retry {
+  flex-shrink: 0;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: var(--weight-bold);
+  color: var(--color-primary);
+}

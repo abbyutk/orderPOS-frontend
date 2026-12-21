@@ -1,0 +1,12 @@
+/* Christmas: evergreen with cranberry accents. Overrides only what changes. */
+[data-theme='christmas'] {
+  --color-primary: #0f5132;
+  --color-primary-soft: #e3f1e8;
+  --color-primary-tint: #c9ecd6;
+  --color-bg: #f7fbf8;
+  --color-border: #d3e5da;
+  --color-scanner: #0c2318;
+  --color-success: #8a1538;
+  --color-success-soft: #f9e4ea;
+  --color-success-muted: #d39aab;
+}

@@ -1,0 +1,9 @@
+.empty {
+  padding: 14px 15px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-list);
+  background: var(--color-surface);
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--color-text-muted);
+}

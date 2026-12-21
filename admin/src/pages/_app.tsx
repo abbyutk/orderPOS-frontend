@@ -2,6 +2,8 @@ import "@/styles/globals.css";
 import { useEffect } from "react";
 import type { AppProps } from "next/app";
 import Head from "next/head";
+import { RealtimeProvider } from "@/components/RealtimeProvider";
+import { Toaster } from "@/components/Toaster";
 
 export default function App({ Component, pageProps }: AppProps) {
   useEffect(() => {
@@ -25,7 +27,10 @@ export default function App({ Component, pageProps }: AppProps) {
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="description" content="imagineFoodPOS kitchen and QR order portal" />
       </Head>
-      <Component {...pageProps} />
+      <RealtimeProvider>
+        <Component {...pageProps} />
+        <Toaster />
+      </RealtimeProvider>
     </>
   );
 }
