@@ -1,15 +1,21 @@
 import Head from 'next/head';
+import { useState } from 'react';
 import { AppBar } from '@/components/ui/AppBar';
 import { BottomNav } from '@/components/ui/BottomNav';
+import { Button } from '@/components/ui/Button';
 import { Card, Divider } from '@/components/ui/Card';
 import { Icon } from '@/components/ui/Icon';
 import { ListRow } from '@/components/ui/ListRow';
 import { MobileShell } from '@/components/ui/MobileShell';
 import { PageHeading, SectionTitle } from '@/components/ui/PageHeading';
 import styles from '@/features/account/Account.module.css';
+import { clearCustomer, useCustomer } from '@/features/auth/customerStore';
+import { LoginSheet } from '@/features/auth/LoginSheet';
 
-/** Static per Figma until customer accounts exist in the backend. */
 export default function AccountPage() {
+  const customer = useCustomer();
+  const [loginOpen, setLoginOpen] = useState(false);
+
   return (
     <>
       <Head>
@@ -28,11 +34,18 @@ export default function AccountPage() {
               <Icon name="user" size={18} />
             </span>
             <div className={styles.details}>
-              <p className={styles.name}>Alex Morgan</p>
-              <p className={styles.email}>alex.morgan@example.com</p>
+              <p className={styles.name}>{customer ? customer.name : 'Guest diner'}</p>
+              <p className={styles.email}>
+                {customer ? `+${customer.countryCode} ${customer.phone}` : 'Log in to save orders and get 10% off your second order'}
+              </p>
             </div>
           </div>
         </Card>
+        {customer ? (
+          <Button label="Log out" icon="lock" variant="secondary" onClick={clearCustomer} />
+        ) : (
+          <Button label="Log in" icon="arrow-right" onClick={() => setLoginOpen(true)} />
+        )}
         <SectionTitle>Manage account</SectionTitle>
         <Card>
           <ListRow icon="user" title="Personal details" subtitle="Name and contact information" />
@@ -46,6 +59,7 @@ export default function AccountPage() {
           <ListRow icon="help" title="Help center" subtitle="Get help with an order or payment" />
         </Card>
       </MobileShell>
+      <LoginSheet open={loginOpen && !customer} onDismiss={() => setLoginOpen(false)} onSuccess={() => setLoginOpen(false)} />
     </>
   );
 }

@@ -12,6 +12,8 @@ import { PageHeading } from '@/components/ui/PageHeading';
 import { QuantityStepper } from '@/components/ui/QuantityStepper';
 import { StatePanel } from '@/components/ui/StatePanel';
 import { StatusPill } from '@/components/ui/StatusPill';
+import { dismissLoginPrompt, useCustomer, useLoginPromptDismissed } from '@/features/auth/customerStore';
+import { LoginSheet } from '@/features/auth/LoginSheet';
 import { useCart } from '@/features/cart/cartStore';
 import { MenuSection } from '@/features/menu/MenuSection';
 import { useTableMenu } from '@/features/menu/useTableMenu';
@@ -34,6 +36,8 @@ function BuildOrder({ sessionId, session, orders, outlet, history, tableNumber }
   const qrToken = history?.qrToken;
   const menuState = useTableMenu(qrToken, session.restaurant_id);
   const cart = useCart(sessionId);
+  const customer = useCustomer();
+  const promptDismissed = useLoginPromptDismissed(sessionId);
 
   const restaurant = outlet ?? (menuState.status === 'ready' ? menuState.outlet : undefined);
   const restaurantName = restaurant?.name ?? history?.restaurantName ?? 'Your table';
@@ -128,6 +132,10 @@ function BuildOrder({ sessionId, session, orders, outlet, history, tableNumber }
           }}
         />
       </MobileShell>
+      <LoginSheet
+        open={round === 1 && !customer && !promptDismissed}
+        onDismiss={() => dismissLoginPrompt(sessionId)}
+      />
     </>
   );
 }

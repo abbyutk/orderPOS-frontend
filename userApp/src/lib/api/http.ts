@@ -1,5 +1,6 @@
 import axios, { AxiosError, CanceledError, type AxiosResponse, type InternalAxiosRequestConfig } from 'axios';
 import { config } from '@/config/env';
+import { clearCustomer, getCustomer } from '@/features/auth/customerStore';
 import { logger } from '@/lib/logger';
 import type { ApiEnvelope, ValidationErrorData } from '@/types/api';
 import { ApiError, NetworkError, UnexpectedResponseError } from './errors';
@@ -81,6 +82,8 @@ apiClient.interceptors.request.use((req) => {
   // ngrok free tier serves an HTML warning page instead of the API without this.
   req.headers.set('ngrok-skip-browser-warning', 'true');
   if (req.data instanceof FormData) req.headers.delete('Content-Type');
+  const token = getCustomer()?.token;
+  if (token) req.headers.set('Authorization', `Bearer ${token}`);
   req.metadata = { startedAt: Date.now() };
   return req;
 });
@@ -118,6 +121,10 @@ apiClient.interceptors.response.use(
     }
     if (!(error instanceof AxiosError)) throw error;
 
+    if (error.response?.status === 401 && error.config?.headers?.has('Authorization')) {
+      log.warn('Customer token rejected; signing out', describe(error.config));
+      clearCustomer();
+    }
     if (error.response) rejectEnvelope(error.response);
 
     const info = describe(error.config);

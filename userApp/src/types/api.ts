@@ -147,6 +147,17 @@ export interface SessionPayData {
   session: Session;
 }
 
+export interface CustomerOtpData {
+  /** Only returned by non-production backends. */
+  otp?: string;
+  status_code: string;
+}
+
+export interface CustomerVerifyData {
+  name: string;
+  token: string;
+}
+
 export interface OrderLineInput {
   dish_id: string;
   quantity: number;
